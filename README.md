@@ -31,4 +31,4 @@ This project provides a comprehensive analysis of the Superstore dataset, demons
 4. Import `data/cleaned/Superstore_cleaned.csv` into Power BI to build the dashboard using the measures in `powerbi/notebook/DAX_MEASURES.txt`.
 
 ## Author
-[Your Name/Portfolio Link]
+Devendra Rayka

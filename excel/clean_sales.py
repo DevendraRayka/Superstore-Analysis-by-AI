@@ -22,7 +22,7 @@ def clean_sales_data(raw_path, csv_path, excel_path):
 
 if __name__ == '__main__':
     clean_sales_data(
-        'data/raw/Superstore sales dataset (1).csv',
+        'data/raw/Superstore.csv',
         'data/cleaned/Superstore_cleaned.csv',
         'excel/Superstore_Analysis.xlsx'
     )

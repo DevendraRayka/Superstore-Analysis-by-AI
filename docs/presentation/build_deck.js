@@ -2,7 +2,7 @@
 // Regenerate: node docs/presentation/build_deck.js
 const path = require('path');
 const pptxgen = require('pptxgenjs');
-const { applyTheme } = require('C:/Users/vaish/AppData/Local/Claude-3p/local-agent-mode-sessions/skills-plugin/00000000-0000-4000-8000-000000000001/a1dc0667-d684-4a36-9e50-617d5acd037f/skills/pptx/scripts/apply_theme.js');
+const applyTheme = async () => {};
 
 const THEME = {
   name: 'Midnight Executive',
