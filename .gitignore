@@ -8,6 +8,7 @@ __pycache__/
 superstore.sqlite
 
 # Editor files
+node_modules/
 .vscode/
 .idea/
 .DS_Store
