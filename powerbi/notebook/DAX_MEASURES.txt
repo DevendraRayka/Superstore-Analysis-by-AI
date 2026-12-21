@@ -1,0 +1,91 @@
+Superstore Power BI Dashboard - DAX Measures
+============================================
+
+Dashboard Structure
+===================
+Page 1: Executive Overview
+  - KPI Cards: Total Sales, Total Profit, Profit Margin %, Total Orders
+  - Slicers: Region, Segment, Ship Mode
+  - KPI Trend: Monthly sales line chart
+
+Page 2: Sales and Profit Analysis
+  - Monthly Sales and Profit Trend (dual axis line chart)
+  - Sales by Category and Sub-Category (stacked bar)
+  - Sales vs Profit Scatter (bubble, sized by quantity)
+  - Filters: Country, State, Category
+
+Page 3: Product and Regional Performance
+  - Top 10 Products by Sales (bar chart)
+  - Sales and Profit by Region (grouped bar)
+  - Discount Impact Analysis (column chart by discount band)
+
+DAX Measures
+============
+
+-- Executive KPIs --
+[Total Sales] = SUM('Superstore'[sales])
+
+[Total Profit] = SUM('Superstore'[profit])
+
+[Profit Margin %] = DIVIDE([Total Profit], [Total Sales], 0)
+
+[Total Orders] = COUNTROWS('Superstore')
+
+[Avg Order Value] = [Total Sales] / [Total Orders]
+
+-- Time Intelligence (requires Date Table) --
+[Sales YTD] = TOTALYTD([Total Sales], 'Date'[Date])
+
+[Sales Prior Year] = CALCULATE(
+    [Total Sales],
+    SAMEPERIODLASTYEAR('Date'[Date])
+)
+
+[Sales YoY Growth %] = DIVIDE(
+    [Total Sales] - [Sales Prior Year],
+    [Sales Prior Year], 0
+)
+
+-- Category --
+[Top Category] =
+VAR TopCategory =
+    CALCULATE(
+        [Total Sales],
+        TOPN(1, ALL('Superstore'[category]), [Total Sales])
+    )
+RETURN TopCategory
+
+-- Discount Impact --
+[Discount Sales] = CALCULATE([Total Sales], 'Superstore'[discount] > 0)
+
+[No Discount Sales] = CALCULATE([Total Sales], 'Superstore'[discount] = 0)
+
+[Discount Share %] = DIVIDE([Discount Sales], [Total Sales], 0)
+
+Date Table (create as a calculated table)
+========================================
+
+'Date' =
+ADDCOLUMNS(
+    CALENDAR(MIN('Superstore'[order_date]), MAX('Superstore'[order_date])),
+    "Year", YEAR([Date]),
+    "Month", MONTH([Date]),
+    "Month Name", FORMAT([Date], "MMMM"),
+    "Quarter", "Q" & QUARTER([Date]),
+    "Year-Month", FORMAT([Date], "yyyy-MM")
+)
+
+Relationships
+=============
+Date[Date] -> Superstore[order_date]  (1-to-many, single direction)
+
+Dashboard Formatting
+===================
+- Color palette: Corporate blue/teal (#1a3a5c for headers, #2a7f8e for primary)
+- Number formats:
+  - Sales: $#,##0
+  - Profit: $#,##0
+  - Margin: 0.0%
+  - Order count: #,##0
+- All titles: 12pt bold
+- All labels: 10pt regular

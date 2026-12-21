@@ -1,0 +1,221 @@
+table Superstore_cleaned
+	lineageTag: 49531ff1-6efa-432a-bdee-9ad87b627a4a
+
+	measure 'Total Sales' = SUM(Superstore_cleaned[Sales])
+		formatString: $#,##0.00
+		lineageTag: 1bf4871c-0b14-49bb-86fd-86fd16587826
+
+	measure 'Total Profit' = SUM(Superstore_cleaned[Profit])
+		formatString: $#,##0.00
+		lineageTag: d9767ed3-0c6f-4946-b0ab-56d3716e574a
+
+	measure 'Profit Margin' = DIVIDE([Total Profit], [Total Sales])
+		formatString: 0.00%
+		lineageTag: bb401840-204e-4070-841a-62096cf54c49
+
+	measure 'Total Orders' = COUNTROWS(Superstore_cleaned)
+		formatString: #,##0
+		lineageTag: ef3a3fd2-0852-49ce-8140-ff7fc9e8405a
+
+	column order_id
+		dataType: string
+		lineageTag: 50c8a0ee-1a01-4de6-b58f-23543b66a1f7
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0009ffac-7dff-4042-bac5-327bba5ede76
+		summarizeBy: none
+		sourceColumn: order_date
+
+		variation Variation
+			isDefault
+			relationship: 2caffc35-9fae-4184-a5ab-4310f6e0bc44
+			defaultHierarchy: LocalDateTable_3efb6350-5641-4f9d-8d07-27fa04227561.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ship_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9706fcbb-aae8-44cb-a8c1-ae34b7764350
+		summarizeBy: none
+		sourceColumn: ship_date
+
+		variation Variation
+			isDefault
+			relationship: bf2fbf31-083c-4cc5-b8c3-ffd457bbb4c9
+			defaultHierarchy: LocalDateTable_ba625db9-afc3-4daa-88af-d596ef5373d3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ship_mode
+		dataType: string
+		lineageTag: b8a2b065-ea10-4886-9c3d-4aecc735034a
+		summarizeBy: none
+		sourceColumn: ship_mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: c2b49edd-0fc5-4fdd-ac87-02d4ebede674
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_name
+		dataType: string
+		lineageTag: e8131006-4d15-466c-a85c-a6f36795b4b2
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment
+		dataType: string
+		lineageTag: 36655c80-a057-42b7-a875-3ac6562d827f
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: 8689348f-a321-45f1-a481-c865c0a778e6
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 3113c4fa-98cf-4b3e-8323-49ab0c6e183d
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 6b8a6d5c-24bf-4b61-93f4-afb4d697ebd2
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column postal_code
+		dataType: int64
+		formatString: 0
+		lineageTag: 05df3d1f-fc8a-4b54-be34-b2e70992a28a
+		summarizeBy: sum
+		sourceColumn: postal_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: a515b20a-c625-4263-966a-f740fe807f75
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 370ec98a-92f6-457b-94a4-dc2108ef1711
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 9f84835b-55a2-4d7d-893e-494118778ffa
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub-category
+		dataType: string
+		lineageTag: 47d98af7-d3f1-4d3d-9dab-7c9c051b5ab9
+		summarizeBy: none
+		sourceColumn: sub-category
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: ab23e4e3-40cc-4b31-a3a7-2cb0e1ab9201
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales
+		dataType: double
+		lineageTag: efaf0b41-456a-482e-a42b-b9cb3b87f074
+		summarizeBy: sum
+		sourceColumn: sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: bfb75217-6131-43cf-b402-8c3a6b139300
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount
+		dataType: double
+		lineageTag: f23bd1d9-0d90-4dff-ac1e-4ea10e1bd5e5
+		summarizeBy: sum
+		sourceColumn: discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column profit
+		dataType: double
+		lineageTag: 642f019f-86ea-45d2-bc99-0049be5a8fce
+		summarizeBy: sum
+		sourceColumn: profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column YearMonth = FORMAT('Superstore_cleaned'[order_date], "YYYY-MM")
+		dataType: string
+		lineageTag: 2dac75c7-8610-473d-ada8-df021388309f
+
+	partition Superstore_cleaned = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\vaish\OneDrive\Desktop\Superstore Analysis\data\cleaned\Superstore_cleaned.csv"),[Delimiter=",", Columns=20, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", type text}, {"order_date", type date}, {"ship_date", type date}, {"ship_mode", type text}, {"customer_id", type text}, {"customer_name", type text}, {"segment", type text}, {"country", type text}, {"city", type text}, {"state", type text}, {"postal_code", Int64.Type}, {"region", type text}, {"product_id", type text}, {"category", type text}, {"sub-category", type text}, {"product_name", type text}, {"sales", type number}, {"quantity", Int64.Type}, {"discount", type number}, {"profit", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "slicer_segment",
+  "position": {
+    "x": 40,
+    "y": 620,
+    "z": 0,
+    "height": 320,
+    "width": 250
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Superstore_cleaned"
+                    }
+                  },
+                  "Property": "segment"
+                }
+              },
+              "queryRef": "Values_6",
+              "nativeQueryRef": "Values_6",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {}
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Superstore_cleaned"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table Superstore_cleaned
+ref table DateTableTemplate_4ab8e8d0-6eb4-4d4e-be6a-46394e997500
+ref table LocalDateTable_3efb6350-5641-4f9d-8d07-27fa04227561
+ref table LocalDateTable_ba625db9-afc3-4daa-88af-d596ef5373d3
+ref table DateTable
+
+ref cultureInfo en-IN
+

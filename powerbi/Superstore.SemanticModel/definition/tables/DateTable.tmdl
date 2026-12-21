@@ -1,0 +1,32 @@
+table DateTable
+	lineageTag: 75879841-b11c-45c0-9a83-a90627f7241b
+
+	column Date
+		lineageTag: 58b2b790-1cb4-46ef-8d88-de676265594b
+		isNameInferred
+		sourceColumn: [Date]
+
+	column Year
+		lineageTag: 4dd8451f-2f8c-42af-8026-34b13b5c98de
+		isNameInferred
+		sourceColumn: [Year]
+
+	column Month
+		lineageTag: f38a6741-7c89-4ff6-a2e6-26fe65be4af9
+		isNameInferred
+		sourceColumn: [Month]
+
+	column MonthNumber
+		lineageTag: bdaf28c5-a23c-4d6e-99ef-be994ac517a4
+		isNameInferred
+		sourceColumn: [MonthNumber]
+
+	column Quarter
+		lineageTag: 2a21c6b1-8603-4791-92dd-21e360dee4d3
+		isNameInferred
+		sourceColumn: [Quarter]
+
+	partition DateTable = calculated
+		mode: import
+		source = ADDCOLUMNS(CALENDARAUTO(), "Year", YEAR([Date]), "Month", FORMAT([Date], "MMMM"), "MonthNumber", MONTH([Date]), "Quarter", "Q" & FORMAT([Date], "Q"))
+

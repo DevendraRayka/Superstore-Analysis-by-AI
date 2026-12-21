@@ -1,0 +1,10 @@
+relationship 2caffc35-9fae-4184-a5ab-4310f6e0bc44
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Superstore_cleaned.order_date
+	toColumn: LocalDateTable_3efb6350-5641-4f9d-8d07-27fa04227561.Date
+
+relationship bf2fbf31-083c-4cc5-b8c3-ffd457bbb4c9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Superstore_cleaned.ship_date
+	toColumn: LocalDateTable_ba625db9-afc3-4daa-88af-d596ef5373d3.Date
+
